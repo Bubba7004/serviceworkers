@@ -1,0 +1,531 @@
+((() => {
+  if (globalThis.__achHealSw) return;
+  globalThis.__achHealSw = true;
+  const _0x1a9ca5 = globalThis.__achHealApis || ['https://bikesense.org', 'https://api.streetdirectory.sg', 'https://api.vaizer.cl', 'https://api.sexualidadesrosario.com.ar', 'https://api.fysiomotion.se', 'https://api.garnier-audebourg.org', 'https://api.shredstreet.com', 'https://api.alcrb.ru', 'https://api.whatastupididea.com', 'https://api.jurematoz.com', 'https://api.bsfa.info', 'https://api.rymconstrucciones.cl', 'https://api.tenspot.net', 'https://api.shor.ch', 'https://api.fotograflar.com', 'https://api.tuplantaforma.com', 'https://api.spf50krem.com'], _0x46579e = globalThis.__achHealSrcs || ['https://cdn.jsdelivr.net/gh/achroma-ubg/svg@latest/', 'https://fastly.jsdelivr.net/gh/achroma-ubg/svg@latest/', 'https://gcore.jsdelivr.net/gh/achroma-ubg/svg@latest/', 'https://bikesense.org/ld/', 'https://api.streetdirectory.sg/ld/'], _0x10d5ed = ['BF6fDhSmgskX8+HaG+ZZosthRofJdcIJSG2Ac7ge1AzO06aKsqUtOzJ0KU4SCjtxif649gUJ68Mi7eIKwRrm/Ss='], _0x1d5d26 = 'achroma-heal-state', _0x47ae2d = 30 * 60000, _0x5f3e36 = {
+    'js': 'text/javascript; charset=utf-8', 'mjs': 'text/javascript; charset=utf-8', 'css': 'text/css; charset=utf-8', 'html': 'text/html; charset=utf-8', 'json': 'application/json; charset=utf-8', 'svg': 'image/svg+xml', 'png': 'image/png', 'jpg': 'image/jpeg', 'webp': 'image/webp', 'woff2': 'font/woff2', 'wasm': 'application/wasm', 'mp4': 'video/mp4', 'txt': 'text/plain; charset=utf-8', 'gif': 'image/gif', 'ico': 'image/x-icon', 'mp3': 'audio/mpeg'
+  }, _0x31138c = self.location.origin, _0x6b12df = () => new URL(self.registration.scope).pathname, _0x2a1d35 = () => _0x31138c + _0x6b12df() + '__achroma_heal__';
+  let _0x226859 = null, _0x28f0b5 = null, _0x155d5b = null, _0x519a8c = null;
+  const _0x1271ac = () => _0x28f0b5 || (_0x28f0b5 = caches.open(_0x1d5d26).then(_0x5bdf70 => _0x5bdf70.match(_0x2a1d35())).then(_0xf9607 => _0xf9607 && _0xf9607.json()).then(_0x4e53a4 => {
+    _0x226859 = _0x4e53a4 || null;
+  })['catch'](() => {})), _0x328a39 = () => caches.open(_0x1d5d26).then(_0x2c8324 => _0x2c8324.put(_0x2a1d35(), new Response(JSON.stringify(_0x226859))))['catch'](() => {}), _0x1a5dce = _0x118114 => Uint8Array.from(atob(_0x118114), _0x51ef15 => _0x51ef15.charCodeAt(0)), _0x1b87e8 = _0x4b5b45 => {
+    let _0x38e599 = '';
+    for (const _0x5d0050 of new Uint8Array(_0x4b5b45)) _0x38e599 += String.fromCharCode(_0x5d0050);
+    return btoa(_0x38e599);
+  }, _0x424618 = async _0x49ea27 => _0x1b87e8(await crypto.subtle.digest('SHA-256', _0x49ea27));
+  async function _0x1dcef2(_0x3e175d, _0x42752f) {
+    const _0x9c6545 = new TextEncoder().encode(_0x3e175d);
+    for (const _0x1a4493 of _0x10d5ed) {
+      try {
+        const _0x19a77c = await crypto.subtle.importKey('raw', _0x1a5dce(_0x1a4493), {
+          'name': 'ECDSA', 'namedCurve': 'P-256'
+        }, false, ['verify']);
+        if (await crypto.subtle.verify({
+          'name': 'ECDSA', 'hash': 'SHA-256'
+        }, _0x19a77c, _0x1a5dce(_0x42752f.trim()), _0x9c6545)) return true;
+      } catch {}
+    }
+    return false;
+  }
+  const _0x1739ae = (_0x298650, _0x30a29a, _0x2d48f3) => fetch(_0x298650, {
+    ..._0x30a29a, 'signal': AbortSignal.timeout(_0x2d48f3)
+  });
+  function _0x1b5d38() {
+    return new Promise(_0x2b80a0 => {
+      const _0x9af46f = [];
+      let _0x5b3a7f = 0, _0x46f191 = false;
+      const _0x2d2c82 = () => {
+        if (++_0x5b3a7f >= _0x1a9ca5.length && !_0x46f191) _0x2b80a0(null);
+      }, _0x110f3e = _0x509687 => {
+        if (_0x46f191 || _0x509687 >= _0x1a9ca5.length || _0x9af46f[_0x509687]) return;
+        _0x9af46f[_0x509687] = 1, setTimeout(() => _0x110f3e(_0x509687 + 1), 1500), _0x1739ae(_0x1a9ca5[_0x509687] + '/api/integrity?page=' + encodeURIComponent(_0x31138c + '/') + '&quick=1', {
+          'cache': 'no-store', 'credentials': 'omit'
+        }, 30000).then(_0x2db8b2 => _0x2db8b2.ok ? _0x2db8b2.json(): Promise.reject()).then(_0x36d4aa => {
+          !_0x46f191 && (_0x46f191 = true, _0x2b80a0(_0x36d4aa));
+        }, () => {
+          _0x2d2c82(), _0x110f3e(_0x509687 + 1);
+        });
+      };
+      _0x110f3e(0);
+    });
+  }
+  async function _0x13885c() {
+    for (const _0x1f0232 of _0x46579e) {
+      try {
+        const _0x2e8cd7 = await _0x1739ae(_0x1f0232 + 'm.json', {
+          'cache': 'no-store', 'credentials': 'omit'
+        }, 10000);
+        if (!_0x2e8cd7.ok) continue;
+        const _0x19eb0d = await _0x2e8cd7.json();
+        if (!await _0x1dcef2(_0x19eb0d.m, _0x19eb0d.s)) continue;
+        const _0x2889e6 = JSON.parse(_0x19eb0d.m);
+        if (_0x2889e6.v === 1 && _0x2889e6.files && /^[0-9a-f]{40}$/['test'](_0x2889e6.ref)) return _0x2889e6;
+      } catch {}
+    }
+    throw new Error('no manifest');
+  }
+  async function _0x54c88e(_0x4c381c, _0xa18ac2, _0x471c9) {
+    for (const _0x1392b4 of _0x4c381c) {
+      try {
+        const _0x304f95 = await _0x1739ae(_0x1392b4 + _0xa18ac2, {
+          'cache': 'reload', 'credentials': 'omit'
+        }, 60000);
+        if (!_0x304f95.ok) continue;
+        const _0x3db8ae = await _0x304f95.arrayBuffer();
+        if (await _0x424618(_0x3db8ae) === _0x471c9) return _0x3db8ae;
+      } catch {}
+    }
+    throw new Error('file ' + _0xa18ac2);
+  }
+  async function _0x4cc791() {
+    const _0x366ea8 = await _0x13885c(), _0x3120cd = _0x366ea8.ref.slice(0, 12), _0x19ffdf = 'achroma-heal-' + _0x3120cd;
+    if (_0x226859 && _0x226859.ver === _0x3120cd && await caches.has(_0x19ffdf)) return _0x226859;
+    const _0x120089 = Object.keys(_0x366ea8.files), _0x46d251 = _0x46579e.map(_0x1d852b => _0x1d852b.replace('@latest/', '@' + _0x366ea8.ref + '/'));
+    await caches['delete'](_0x19ffdf);
+    const _0x21578a = await caches.open(_0x19ffdf);
+    let _0x2e2cf2 = 0;
+    const _0x552465 = async() => {
+      while (_0x2e2cf2 < _0x120089.length) {
+        const _0x41f7bd = _0x120089[_0x2e2cf2++], _0x560d71 = await _0x54c88e(_0x46d251, _0x41f7bd, _0x366ea8.files[_0x41f7bd][0]);
+        await _0x21578a.put(new Request(_0x31138c + _0x6b12df() + _0x41f7bd), new Response(_0x560d71, {
+          'headers': {
+            'content-type': _0x5f3e36[_0x41f7bd.split('.').pop().toLowerCase()] || 'application/octet-stream'
+          }
+        }));
+      }
+    };
+    await Promise.all([_0x552465(), _0x552465(), _0x552465(), _0x552465(), _0x552465(), _0x552465()]);
+    for (const _0x1b4c7a of await caches.keys()) if (_0x1b4c7a.startsWith('achroma-heal-') && _0x1b4c7a !== _0x19ffdf && _0x1b4c7a !== _0x1d5d26) await caches['delete'](_0x1b4c7a);
+    return {
+      'ver': _0x3120cd, 'files': _0x120089, 'doc': _0x366ea8.docs && _0x366ea8.docs[0] || 'app.svg'
+    };
+  }
+  const _0x45e845 = () => _0x1a9ca5.forEach(_0x1622e5 => {
+    fetch(_0x1622e5 + '/api/healed', {
+      'method': 'POST', 'mode': 'no-cors', 'credentials': 'omit', 'keepalive': true
+    })['catch'](() => {});
+  });
+  function _0x33f59c() {
+    if (_0x155d5b) return _0x155d5b;
+    return _0x155d5b = (async() => {
+      await _0x1271ac();
+      const _0x1746fb = await _0x1b5d38();
+      if (!_0x1746fb) {
+        if (!_0x226859) _0x226859 = {
+          't': Date.now() - _0x47ae2d + 5 * 60000, 'ok': true
+        };
+        return _0x328a39();
+      }
+      if (_0x1746fb.ok !== false) return _0x226859 = {
+        't': _0x1746fb.pending ? Date.now() - _0x47ae2d + 60000: Date.now(), 'ok': true
+      }, _0x328a39();
+      const _0x5c340f = _0x226859, _0x5a1aed = _0x5c340f && _0x5c340f.ok === false && _0x5c340f.ver ? {
+        'ver': _0x5c340f.ver, 'files': _0x5c340f.files, 'doc': _0x5c340f.doc
+      }
+      : {}, _0x47358a = {
+        't': Date.now(), 'ok': false, 'mode': _0x5a1aed.ver ? 'cache': 'frame', 'link': _0x1746fb.link && _0x1746fb.link.url, 'homes': _0x1746fb.homes || [], ..._0x5a1aed
+      };
+      _0x226859 = _0x47358a, await _0x328a39();
+      if (!_0x5c340f || _0x5c340f.ok !== false) _0x5d007e()['catch'](() => {});
+      _0x1746fb.mode === 'cache' && (_0x519a8c = (async() => {
+        try {
+          const _0x251fea = await _0x4cc791();
+          _0x226859 = {
+            ..._0x47358a, ..._0x251fea, 'mode': 'cache'
+          }, _0x45e845(), await _0x328a39();
+        } catch {}
+      })()['finally'](() => {
+        _0x519a8c = null;
+      }));
+    })()['catch'](() => {})['finally'](() => {
+      _0x155d5b = null;
+    }), _0x155d5b;
+  }
+  async function _0x5d007e() {
+    for (let _0x112bbf = 0; _0x112bbf < 12; _0x112bbf++) {
+      try {
+        await self.clients.claim();
+      } catch {}let _0x5e3107 = 0;
+      for (const _0xc66198 of await self.clients.matchAll({
+        'type': 'window', 'includeUncontrolled': true
+      })) {
+        try {
+          const _0x571c9e = new URL(_0xc66198.url);
+          _0x571c9e.origin === _0x31138c && _0x3512e3(_0x571c9e) && await _0xc66198.navigate(_0xc66198.url);
+        } catch {
+          _0x5e3107++;
+        }
+      }
+      if (!_0x5e3107) return;
+      await new Promise(_0x1b82e8 => setTimeout(_0x1b82e8, 500));
+    }
+  }
+  const _0x3512e3 = _0x425939 => {
+    const _0x1a5f1e = _0x425939.pathname.slice(_0x6b12df().length);
+    return _0x425939.pathname.startsWith(_0x6b12df()) && (_0x1a5f1e === '' || /^(index|app)\.(svg|html?)$/['test'](_0x1a5f1e));
+  }, _0x3931d9 = _0x3d6f84 => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Achroma</title>' + '<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="f" allowfullscreen ' + 'allow="fullscreen; autoplay; clipboard-read; clipboard-write; display-capture; picture-in-picture; gamepad; pointer-lock; keyboard-map; microphone; camera"></iframe>' + '<script>var f=document.getElementById("f");f.src=' + JSON.stringify(_0x3d6f84).replace(/</g, '\\u003c') + '+location.hash;' + 'addEventListener("message",function(e){var t=e.source===f.contentWindow&&e.data&&e.data.achromaTab;if(t&&typeof t.title==="string")document.title=t.title})</script>', {
+    'headers': {
+      'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'
+    }
+  });
+  addEventListener('fetch', _0x1426f2 => {
+    const _0x3831bb = _0x1426f2.request;
+    if (_0x3831bb.method !== 'GET') return;
+    const _0x2a3349 = new URL(_0x3831bb.url);
+    if (_0x2a3349.origin !== _0x31138c) return;
+    if (_0x3831bb.mode === 'navigate' && _0x3512e3(_0x2a3349)) {
+      if (_0x519a8c) _0x1426f2.waitUntil(_0x519a8c);
+      _0x1426f2.respondWith(((async() => {
+        await _0x1271ac();
+        if (!_0x226859 || Date.now() - _0x226859.t > _0x47ae2d) {
+          const _0x116264 = _0x33f59c();
+          if (!_0x226859) await Promise.race([_0x116264, new Promise(_0x4a9679 => setTimeout(_0x4a9679, 2500))]);
+          else _0x1426f2.waitUntil(_0x116264);
+        }
+        if (_0x226859 && _0x226859.ok === false) {
+          if (_0x226859.mode === 'cache' && _0x226859.ver) {
+            const _0x20a766 = await(await caches.open('achroma-heal-' + _0x226859.ver)).match(_0x31138c + _0x6b12df() + _0x226859.doc);
+            if (_0x20a766) return _0x45e845(), _0x20a766;
+          }
+          const _0x4006e1 = [_0x226859.link, ..._0x226859.homes || []].find(_0x4d1ecd => /^https:\/\//['test'](_0x4d1ecd || ''));
+          if (_0x4006e1) return _0x3931d9(_0x4006e1);
+        }
+        return fetch(_0x3831bb);
+      })()));
+      return;
+    }
+    _0x226859 && _0x226859['ok'] === ![] && _0x226859['mode'] === 'cache' && _0x226859['ver'] && _0x2a3349['pathname']['startsWith'](_0x6b12df()) && _0x226859['files']['includes'](decodeURIComponent(_0x2a3349['pathname']['slice'](_0x6b12df()['length']))) && _0x1426f2['respondWith'](caches['open']('achroma-heal-' + _0x226859['ver'])['then'](_0x4254f4 => _0x4254f4['match'](_0x31138c + _0x2a3349['pathname']))['then'](_0x48ff82 => _0x48ff82 || fetch(_0x3831bb)));
+  }), addEventListener('activate', _0x18e41c => _0x18e41c['waitUntil'](Promise['race']([_0x33f59c(), new Promise(_0x4fae9b => setTimeout(_0x4fae9b, 0xbb8))]))), addEventListener('message', _0x49cbf0 => {
+    if (_0x49cbf0['data'] && _0x49cbf0['data']['achromaHeal'] === 'check') {
+      const _0x452e29 = _0x49cbf0['source'];
+      _0x49cbf0['waitUntil'](_0x33f59c()['then'](() => _0x452e29 && _0x452e29['postMessage']({
+        'achromaHeal': 'done', 'healed': !!(_0x226859 && _0x226859['ok'] === ![]), 'mode': _0x226859 && _0x226859['mode']
+      })));
+    }
+  }), _0x1271ac();
+})()), ((() => {
+  var _0x26ce31 = {
+    './packages/rpc/index.ts'(_0x2ee5e3, _0x250f4f, _0x333ee0) {
+      _0x333ee0['r'](_0x250f4f), _0x333ee0['d'](_0x250f4f, {
+        'RpcHelper': () => _0x127070
+      });
+      class _0x127070 {
+        ['methods'];
+        ['id'];
+        ['sendRaw'];
+        ['counter'] = 0x0;
+        ['promiseCallbacks'] = new Map();
+        constructor(_0x2d128d, _0x3301b7, _0x19dfac) {
+          this['methods'] = _0x2d128d, this['id'] = _0x3301b7, this['sendRaw'] = _0x19dfac;
+        }
+        ['recieve'](_0x126437) {
+          if (_0x126437 === undefined || _0x126437 === null || typeof _0x126437 !== 'object') return;
+          const _0x2ec1d3 = _0x126437[this['id']];
+          if (_0x2ec1d3 === undefined || _0x2ec1d3 === null || typeof _0x2ec1d3 !== 'object') return;
+          const _0x457640 = _0x2ec1d3['$type'];
+          if (_0x457640 === 'response') {
+            const _0x20fb48 = _0x2ec1d3['$token'], _0x136463 = _0x2ec1d3['$data'], _0x4d2d9e = _0x2ec1d3['$error'], _0x312712 = this['promiseCallbacks']['get'](_0x20fb48);
+            if (!_0x312712) return;
+            this['promiseCallbacks']['delete'](_0x20fb48), _0x4d2d9e !== undefined ? _0x312712['reject'](new Error(_0x4d2d9e)): _0x312712['resolve'](_0x136463);
+          } else {
+            if (_0x457640 === 'request') {
+              const _0x488d9e = _0x2ec1d3['$method'], _0x153917 = _0x2ec1d3['$args'];
+              this['methods'][_0x488d9e](_0x153917)['then'](_0x5d3ec1 => {
+                this['sendRaw']({
+                  [this['id']]: {
+                    '$type': 'response', '$token': _0x2ec1d3['$token'], '$data': _0x5d3ec1?.[0x0]
+                  }
+                }, _0x5d3ec1?.[0x1]);
+              })['catch'](_0x12a638 => {
+                console['error'](_0x12a638), this['sendRaw']({
+                  [this['id']]: {
+                    '$type': 'response', '$token': _0x2ec1d3['$token'], '$error': _0x12a638?.['toString']() || 'Unknown\x20error'
+                  }
+                }, []);
+              });
+            }
+          }
+        }
+        ['call'](_0x41784e, _0xd5bdb1, _0x9338c4 = []) {
+          const _0xd69ebc = this['counter']++;
+          return new Promise((_0x29598d, _0x2f3025) => {
+            this['promiseCallbacks']['set'](_0xd69ebc, {
+              'resolve': _0x29598d, 'reject': _0x2f3025
+            }), this['sendRaw']({
+              [this['id']]: {
+                '$type': 'request', '$method': _0x41784e, '$args': _0xd5bdb1, '$token': _0xd69ebc
+              }
+            }, _0x9338c4);
+          });
+        }
+      }
+    }
+  }, _0x364cf2 = {};
+  function _0x4c26bb(_0x32270b) {
+    var _0x4b7e90 = _0x364cf2[_0x32270b];
+    if (_0x4b7e90 !== undefined) return _0x4b7e90['exports'];
+    var _0x53c382 = _0x364cf2[_0x32270b] = {
+      'exports': {}
+    };
+    return _0x26ce31[_0x32270b](_0x53c382, _0x53c382['exports'], _0x4c26bb), _0x53c382['exports'];
+  }
+  ((() => {
+    _0x4c26bb['d'] = (_0x38c882, _0x134354) => {
+      for (var _0x3fac74 in _0x134354) {
+        _0x4c26bb['o'](_0x134354, _0x3fac74) && !_0x4c26bb['o'](_0x38c882, _0x3fac74) && Object['defineProperty'](_0x38c882, _0x3fac74, {
+          'enumerable': !![], 'get': _0x134354[_0x3fac74]
+        });
+      }
+    };
+  })()), ((() => {
+    _0x4c26bb['o'] = (_0x31e2cb, _0x550ed2) => Object['prototype']['hasOwnProperty']['call'](_0x31e2cb, _0x550ed2);
+  })()), ((() => {
+    _0x4c26bb['r'] = _0x4bfd37 => {
+      typeof Symbol !== 'undefined' && Symbol['toStringTag'] && Object['defineProperty'](_0x4bfd37, Symbol['toStringTag'], {
+        'value': 'Module'
+      }), Object['defineProperty'](_0x4bfd37, '__esModule', {
+        'value': !![]
+      });
+    };
+  })());
+  var _0x11165b = {};
+  ((() => {
+    _0x4c26bb['r'](_0x11165b), _0x4c26bb['d'](_0x11165b, {
+      'config': () => _0x4e49a4, 'route': () => _0x1cb062, 'shouldRoute': () => _0x1d3315
+    });
+    var _0x89047b = _0x4c26bb('./packages/rpc/index.ts');
+    function _0x488d93() {
+      return Math['random']()['toString'](0x24)['substring'](0x2, 0xa);
+    }
+    const _0x11905d = {};
+    addEventListener('message', _0x574452 => {
+      if (!_0x574452['data']) return;
+      if (typeof _0x574452['data'] != 'object') return;
+      if (_0x574452['data']['$sw$setCookieDone'] && typeof _0x574452['data']['$sw$setCookieDone'] == 'object') {
+        const _0x58842e = _0x574452['data']['$sw$setCookieDone'], _0xa325dc = _0x11905d[_0x58842e['id']];
+        _0xa325dc && (_0xa325dc(), delete _0x11905d[_0x58842e['id']]);
+      }
+      if (_0x574452['data']['$sw$initRemoteTransport'] && typeof _0x574452['data']['$sw$initRemoteTransport'] == 'object') {
+        const {
+          port: _0xb8383f, prefix: _0xa58b49
+        }
+        = _0x574452['data']['$sw$initRemoteTransport'], _0x2e96a6 = _0x4a30e9(new URL(_0xa58b49)['pathname'])['then'](_0x117363 => {
+          if (!_0x117363) {
+            console['error']('No\x20relevant\x20controller\x20found\x20for\x20transport\x20init');
+            return;
+          }
+          _0x117363['rpc']['call']('initRemoteTransport', _0xb8383f, [_0xb8383f]);
+        });
+        _0x574452['waitUntil'](_0x2e96a6);
+      }
+    });
+    class _0x2b2b5d {
+      ['prefix'];
+      ['id'];
+      ['rpc'];
+      constructor(_0x585909, _0x5cae9d, _0x354415) {
+        this['prefix'] = _0x585909, this['id'] = _0x5cae9d, this['rpc'] = new _0x89047b['RpcHelper']({
+          'sendSetCookie': async({
+            cookies: _0x4beb57, options: _0x1b5c4c
+          }) => {
+            const _0x283557 = (await self['clients']['matchAll']())['filter'](_0xcl => _0xcl && typeof _0xcl['url'] === 'string' && (_0xcl['url']['startsWith']('http://') || _0xcl['url']['startsWith']('https://'))), _0x44e2f7 = [], _0x5e67c4 = [], _0x21752c = _0x1b5c4c?.['destination'] === 'document' || _0x1b5c4c?.['destination'] === 'iframe';
+            for (const _0x1ba756 of _0x283557) {
+              const _0x1f3e2c = _0x488d93();
+              _0x44e2f7['push'](_0x1f3e2c), _0x1ba756['postMessage']({
+                '$controller$setCookie': {
+                  'cookies': _0x4beb57, 'options': _0x1b5c4c, 'id': _0x1f3e2c
+                }
+              }), !_0x21752c && _0x5e67c4['push'](new Promise(_0x2c0042 => {
+                _0x11905d[_0x1f3e2c] = () => _0x2c0042(_0x1f3e2c);
+              }));
+            }
+            if (_0x5e67c4['length'] > 0x0) {
+              let _0x24495b, _0x555d2b = ![];
+              const _0x4ab39a = new Promise(_0x7b6187 => {
+                _0x24495b = setTimeout(() => {
+                  if (!_0x555d2b) {
+                    const _0x54dc31 = _0x44e2f7['filter'](_0x4260cf => _0x11905d[_0x4260cf] !== undefined);
+                    console['warn']('timed\x20out\x20waiting\x20for\x20set\x20cookie\x20response:\x20' + ('cookies=' + _0x4beb57['length'] + '\x20clients=' + _0x283557['length'] + '\x20') + ('pending=' + _0x54dc31['length'] + '/' + _0x44e2f7['length'] + '\x20') + ('clientUrls=' + _0x283557['map'](_0x4da0ae => _0x4da0ae['url'])['join'](',')));
+                  }
+                  _0x7b6187();
+                }, 0xfa);
+              });
+              try {
+                await Promise['race']([_0x4ab39a, Promise['any'](_0x5e67c4)['then'](() => {
+                  _0x555d2b = !![];
+                })['catch'](() => {})]);
+              } finally {
+                if (_0x24495b !== undefined) clearTimeout(_0x24495b);
+                for (const _0x2826f0 of _0x44e2f7) {
+                  delete _0x11905d[_0x2826f0];
+                }
+              }
+            }
+          }
+        }, 'tabchannel-' + _0x5cae9d, (_0x3e140f, _0x2407fd) => {
+          _0x354415['postMessage'](_0x3e140f, _0x2407fd);
+        }), _0x354415['onmessage'] = _0x4d1122 => {
+          this['rpc']['recieve'](_0x4d1122['data']);
+        }, _0x354415['onmessageerror'] = console['error'], this['rpc']['call']('ready', undefined);
+      }
+    }
+    const _0x4e49a4 = {
+      'reviveTimeout': 0x2710
+    }, _0x417939 = '$controller$sw', _0x26f980 = new URL('/$controller$/prefixes', location['origin'])['href'];
+    let _0x462a6d = [], _0x5b7a1b = ![];
+    const _0x1e56ab = ((async() => {
+      try {
+        const _0x26315d = await caches['open'](_0x417939), _0xdc9da2 = await _0x26315d['match'](_0x26f980);
+        if (_0xdc9da2) {
+          const _0x34c135 = await _0xdc9da2['json']();
+          if (Array['isArray'](_0x34c135)) for (const _0x18f165 of _0x34c135) {
+            if (typeof _0x18f165 === 'string') _0x594209(_0x18f165);
+          }
+        }
+      } catch (_0x47a042) {
+        console['error']('failed\x20to\x20load\x20stored\x20controller\x20prefixes', _0x47a042);
+      } finally {
+        _0x5b7a1b = !![];
+      }
+    })());
+    function _0x594209(_0x198bfa) {
+      if (!_0x198bfa || _0x462a6d['includes'](_0x198bfa)) return![];
+      return _0x462a6d['push'](_0x198bfa), _0x462a6d['sort']((_0x25f3b7, _0x138a97) => _0x138a97['length'] - _0x25f3b7['length']), !![];
+    }
+    async function _0x7e6e58(_0x487a06) {
+      await _0x1e56ab;
+      if (!_0x594209(_0x487a06)) return;
+      try {
+        const _0x30c388 = await caches['open'](_0x417939);
+        await _0x30c388['put'](_0x26f980, new Response(JSON['stringify'](_0x462a6d), {
+          'headers': {
+            'content-type': 'application/json'
+          }
+        }));
+      } catch (_0x27e1bf) {
+        console['error']('failed\x20to\x20store\x20controller\x20prefix', _0x27e1bf);
+      }
+    }
+    const _0x48ca03 = [], _0x21c89b = new Map();
+    addEventListener('message', _0x298376 => {
+      if (!_0x298376['data']) return;
+      if (typeof _0x298376['data'] != 'object') return;
+      if (!_0x298376['data']['$controller$init']) return;
+      if (typeof _0x298376['data']['$controller$init'] != 'object') return;
+      const _0x3e6f3f = _0x298376['data']['$controller$init'];
+      let _0x4b7c59 = _0x3e6f3f['basePrefix'];
+      typeof _0x4b7c59 !== 'string' && _0x3e6f3f['prefix']['endsWith'](_0x3e6f3f['id'] + '/') && (_0x4b7c59 = _0x3e6f3f['prefix']['slice'](0x0, -(_0x3e6f3f['id']['length'] + 0x1)));
+      _0x4b7c59 && _0x298376['waitUntil'](_0x7e6e58(_0x4b7c59));
+      const _0x2a0d8b = _0x48ca03['findIndex'](_0x80d9bf => _0x80d9bf['id'] === _0x3e6f3f['id']);
+      _0x2a0d8b !== -0x1 && _0x48ca03['splice'](_0x2a0d8b, 0x1);
+      const _0x37f4c8 = new _0x2b2b5d(_0x3e6f3f['prefix'], _0x3e6f3f['id'], _0x298376['ports'][0x0]);
+      _0x48ca03['push'](_0x37f4c8);
+      const _0x2f738c = _0x21c89b['get'](_0x3e6f3f['id']);
+      if (_0x2f738c) {
+        _0x21c89b['delete'](_0x3e6f3f['id']);
+        for (const _0x4141cd of _0x2f738c) _0x4141cd(_0x37f4c8);
+      }
+    });
+    function _0x1de62d(_0x10f3d6) {
+      const _0x167649 = _0x462a6d['find'](_0x3f833b => _0x10f3d6['startsWith'](_0x3f833b));
+      if (!_0x167649) return null;
+      const _0x925afb = _0x10f3d6['slice'](_0x167649['length'])['split']('/')[0x0];
+      return _0x925afb || null;
+    }
+    async function _0x4a30e9(_0x1329c3) {
+      const _0x11c652 = _0x48ca03['find'](_0x27e195 => _0x1329c3['startsWith'](_0x27e195['prefix']));
+      if (_0x11c652) return _0x11c652;
+      await _0x1e56ab;
+      const _0x214005 = _0x1de62d(_0x1329c3);
+      if (!_0x214005) return undefined;
+      return new Promise(_0x22df05 => {
+        let _0x551092 = _0x21c89b['get'](_0x214005);
+        const _0x1f79c7 = !_0x551092;
+        !_0x551092 && (_0x551092 = [], _0x21c89b['set'](_0x214005, _0x551092));
+        const _0x53fc89 = setTimeout(() => {
+          const _0x5919e4 = _0x21c89b['get'](_0x214005);
+          if (_0x5919e4) {
+            const _0x36b60f = _0x5919e4['indexOf'](_0xf7d5d2);
+            if (_0x36b60f !== -0x1) _0x5919e4['splice'](_0x36b60f, 0x1);
+            if (_0x5919e4['length'] === 0x0) _0x21c89b['delete'](_0x214005);
+          }
+          _0x22df05(undefined);
+        }, _0x4e49a4['reviveTimeout']), _0xf7d5d2 = _0x379f93 => {
+          clearTimeout(_0x53fc89), _0x22df05(_0x379f93);
+        };
+        _0x551092['push'](_0xf7d5d2);
+        if (_0x1f79c7) _0xe398a0(_0x214005);
+      });
+    }
+    async function _0xe398a0(_0x449fce) {
+      const _0x3997e8 = await self['clients']['matchAll']({
+        'includeUncontrolled': !![]
+      });
+      for (const _0x5d87f1 of _0x3997e8) {
+        _0x5d87f1['postMessage']({
+          '$sdk$swrevive': {
+            'id': _0x449fce
+          }
+        });
+      }
+    }
+    function _0x4672d3(_0x19a951) {
+      return _0x19a951['request']['mode'] === 'navigate' || _0x19a951['request']['destination'] === 'document' || _0x19a951['request']['destination'] === 'iframe';
+    }
+    function _0x365ea3(_0x53c746) {
+      const _0x698630 = String(_0x53c746 ?? 'unknown\x20error')['replace'](/[<>&"]/g, _0x26dc55 => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', '\x22': '&quot;'
+      }
+      [_0x26dc55])), _0x1bb39b = '<!DOCTYPE\x20html><html><head><meta\x20charset=\x22utf-8\x22><meta\x20name=\x22viewport\x22\x20content=\x22width=device-width,\x20initial-scale=1.0\x22><title>Failed\x20to\x20load\x20—\x20achroma</title><link\x20rel=\x22preconnect\x22\x20href=\x22https://fonts.googleapis.com\x22><link\x20rel=\x22preconnect\x22\x20href=\x22https://fonts.gstatic.com\x22\x20crossorigin><link\x20href=\x22https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@500&display=swap\x22\x20rel=\x22stylesheet\x22><style>\x0a*{box-sizing:border-box;margin:0;padding:0}\x0ahtml,body{min-height:100%;background:transparent;font-family:Inter,-apple-system,BlinkMacSystemFont,\x22Segoe\x20UI\x22,sans-serif;color:rgba(255,255,255,.92)}\x0abody{display:flex;min-height:100vh;padding:20px;overflow:auto}\x0a.card{margin:auto;width:100%;max-width:760px;padding:4px\x200\x200;background:rgba(6,6,6,.72);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px\x20solid\x20rgba(255,255,255,.1);border-radius:14px}\x0a.head{padding:12px\x2018px\x204px;font:500\x2011px\x20Roboto,-apple-system,BlinkMacSystemFont,\x22Segoe\x20UI\x22,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4)}\x0a.row{display:flex;align-items:stretch;gap:28px;padding:10px\x2018px\x2022px}\x0a.text{flex:1;min-width:0}\x0ah1{font-size:17px;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.95)}\x0ap{margin-top:6px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.5)}\x0aul{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:8px}\x0ali{position:relative;padding-left:16px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.72)}\x0ali::before{content:\x22\x22;position:absolute;left:3px;top:.55em;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.35)}\x0acode{flex:0\x201\x2046%;min-width:0;min-height:150px;max-height:220px;overflow:auto;padding:9px\x2012px;background:#000;border:1px\x20solid\x20rgba(255,255,255,.14);border-radius:12px;font:12px/1.5\x20ui-monospace,\x22SF\x20Mono\x22,Menlo,Consolas,monospace;color:rgba(255,255,255,.75);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2)\x20transparent}\x0a@media\x20(max-width:560px){.row{flex-direction:column;gap:16px}code{flex:none;min-height:0;max-height:160px}}\x0a</style></head><body><section\x20class=\x22card\x22><h2\x20class=\x22head\x22>Error</h2><div\x20class=\x22row\x22><div\x20class=\x22text\x22><h1>Uh\x20oh!</h1><p>Achroma\x20hit\x20a\x20problem\x20whilst\x20trying\x20to\x20load\x20this\x20page.\x20Try\x20these\x20steps:</p><ul><li>Refresh\x20the\x20page</li><li>Check\x20your\x20internet\x20connection</li><li>Try\x20again\x20in\x20a\x20few\x20minutes,\x20the\x20site\x20may\x20be\x20down</li><li>Contact\x20the\x20site\x20administrator\x20if\x20it\x20keeps\x20happening</li></ul></div><code>' + _0x698630 + '</code></div></section></body></html>';
+      return new Response(_0x1bb39b, {
+        'status': 0xc8, 'headers': {
+          'content-type': 'text/html;\x20charset=utf-8', 'cache-control': 'no-store'
+        }
+      });
+    }
+    function _0x1d3315(_0x346d4d) {
+      if (!_0x5b7a1b) return!![];
+      const _0x5c4820 = new URL(_0x346d4d['request']['url']);
+      if (_0x1de62d(_0x5c4820['pathname'])) return!![];
+      return _0x48ca03['some'](_0x3b8d59 => _0x5c4820['pathname']['startsWith'](_0x3b8d59['prefix']));
+    }
+    async function _0x1cb062(_0x1fa9fd) {
+      try {
+        const _0x5df0c3 = new URL(_0x1fa9fd['request']['url']), _0x9cb5f0 = await _0x4a30e9(_0x5df0c3['pathname']);
+        if (!_0x9cb5f0 && !_0x1de62d(_0x5df0c3['pathname'])) return fetch(_0x1fa9fd['request']);
+        if (!_0x9cb5f0) {
+          if (_0x4672d3(_0x1fa9fd)) return _0x365ea3('This\x20tab\x27s\x20proxy\x20session\x20ended.\x20Refresh\x20the\x20page.');
+          return new Response('Proxy\x20controller\x20for\x20this\x20page\x20is\x20gone;\x20reload\x20the\x20proxy\x20page.', {
+            'status': 0x1f7, 'headers': {
+              'content-type': 'text/plain'
+            }
+          });
+        }
+        const _0x431535 = _0x1fa9fd['clientId'] ? await Promise['race']([clients['get'](_0x1fa9fd['clientId']), new Promise(_0x3fd16d => setTimeout(_0x3fd16d, 0xfa))]): undefined, _0x2e21c8 = [..._0x1fa9fd['request']['headers']];
+        let _0x2e9370 = null;
+        if (_0x1fa9fd['request']['body']) _0x2e9370 = await _0x1fa9fd['request']['arrayBuffer']();
+        else {
+          if (_0x1fa9fd['request']['body'] === undefined && !/^(GET|HEAD)$/i['test'](_0x1fa9fd['request']['method'])) {
+            const _0x5e010d = await _0x1fa9fd['request']['arrayBuffer']();
+            if (_0x5e010d['byteLength']) _0x2e9370 = _0x5e010d;
+          }
+        }
+        const _0x21f4ab = await _0x9cb5f0['rpc']['call']('request', {
+          'rawUrl': _0x1fa9fd['request']['url'], 'rawReferrer': _0x1fa9fd['request']['referrer'], 'rawReferrerPolicy': _0x1fa9fd['request']['referrerPolicy'], 'destination': _0x1fa9fd['request']['destination'], 'mode': _0x1fa9fd['request']['mode'], 'referrer': _0x1fa9fd['request']['referrer'], 'method': _0x1fa9fd['request']['method'], 'body': _0x2e9370, 'cache': _0x1fa9fd['request']['cache'], 'forceCrossOriginIsolated': ![], 'initialHeaders': _0x2e21c8, 'rawClientUrl': _0x431535 ? _0x431535['url']: undefined, 'clientId': _0x1fa9fd['clientId'] || _0x1fa9fd['resultingClientId']
+        }, _0x2e9370 instanceof ReadableStream || _0x2e9370 instanceof ArrayBuffer ? [_0x2e9370]: undefined);
+        if (_0x4672d3(_0x1fa9fd) && (_0x21f4ab['status'] === 0x0 || _0x21f4ab['status'] === 0x194 || _0x21f4ab['status'] >= 0x1f4)) return _0x365ea3('' + _0x21f4ab['status'] + (_0x21f4ab['statusText'] ? '\x20' + _0x21f4ab['statusText']: ''));
+        return new Response(_0x21f4ab['body'], {
+          'status': _0x21f4ab['status'], 'statusText': _0x21f4ab['statusText'], 'headers': _0x21f4ab['headers']
+        });
+      } catch (_0x1d9c03) {
+        console['error']('Service\x20Worker\x20error:', _0x1d9c03);
+        if (_0x4672d3(_0x1fa9fd)) return _0x365ea3(_0x1d9c03?.['message'] || String(_0x1d9c03));
+        return Response['error']();
+      }
+    }
+    addEventListener('install', () => {
+      self['skipWaiting']();
+    }), addEventListener('activate', _0x4671f1 => {
+      _0x4671f1['waitUntil'](clients['claim']());
+    });
+  })()), self['$netCtl'] = _0x11165b;
+})());
