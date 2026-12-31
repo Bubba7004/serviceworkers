@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml"><base href="./app/"/><script><![CDATA[
+(function() {
+  var _0x33a98b = document.getElementsByTagName('div')[0];
+  if (_0x33a98b && !document.body) Object.defineProperty(document, 'body', {
+    'value': _0x33a98b, 'configurable': true
+  });
+}
+());
+]]></script>
+<style><![CDATA[
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@500&display=swap");
+@import url("app.css");
+svg,
+foreignObject,
+div[xmlns="http://www.w3.org/1999/xhtml"] {
+  background: transparent!important;
+  color: #fff;
+  font: 400 14px "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing: antialiased
+}
+]]></style>
+
+
+<main class="page" id="page" aria-live="polite"></main>
+
+<script><![CDATA[
+window.__RBX_BOOT__ = (async function() {
+  var _0x50ded6 = location.pathname.match(/^(.*\/_rbx\/)/), _0x524e28 = _0x50ded6 ? new URL(_0x50ded6[1], location.href): new URL('./', document.baseURI);
+  window.__RBX_BASE__ = _0x524e28.pathname.replace(/\/$/, ''), window.__RBX_API__ = _0x524e28.href + 'api', window.__RBX_PREFIX__ = _0x524e28.pathname + '__c/', window.__RBX_ENGINE__ = _0x524e28.href + 'engine/engine.js', window.__RBX_INJECT__ = _0x524e28.href + 'controller/frame.inject.js', window.__RBX_WASM__ = _0x524e28.href + 'engine/engine.wasm';
+  var _0x53e821 = null;
+  try {
+    _0x53e821 = localStorage.getItem('achroma-portable-api');
+  } catch (_0x4b038d) {}var _0x52ade7 = null;
+  try {
+    if (window.parent !== window && window.parent.__achromaGate) _0x52ade7 = window.parent.__achromaGate;
+    if (!_0x52ade7 && window.top !== window && window.top.__achromaGate) _0x52ade7 = window.top.__achromaGate;
+  } catch (_0x210a86) {}if (_0x52ade7) {
+    var _0x54670c = await Promise.race([Promise.resolve(_0x52ade7)['catch'](function() {
+      return null;
+    }), new Promise(function(_0x4da6b1) {
+      setTimeout(function() {
+        _0x4da6b1(null);
+      }, 15000);
+    })]);
+    if (_0x54670c) {
+      _0x53e821 = _0x54670c;
+      try {
+        localStorage.setItem('achroma-portable-api', _0x54670c);
+      } catch (_0x305a03) {}
+    }
+  }
+  if (!_0x53e821) _0x53e821 = 'https://achroma-fwd-731511532652.europe-west2.run.app';
+  var _0x37df04 = _0x53e821.replace(/^http/, 'ws').replace(/\/+$/, ''), _0x395cb6 = String.fromCharCode(119, 105, 115, 112);
+  window['__JAR_' + _0x395cb6.toUpperCase() + '__'] = _0x37df04 + '/_rbx/' + _0x395cb6 + '/', window['__RBX_SI_' + _0x395cb6.toUpperCase() + '__'] = _0x37df04 + '/_rbx/' + _0x395cb6 + '-si/', window.__JAR_SW__ = './sw.js?' + _0x395cb6 + '=' + encodeURIComponent(window['__JAR_' + _0x395cb6.toUpperCase() + '__']);
+}
+());
+]]></script>
+
+<script><![CDATA[
+window['__RBX_JAR__'] = !![];
+]]></script>
+
+<script><![CDATA[
+if (window['top'] === window) document['body']['classList']['add']('standalone');
+]]></script>
+
+<script src="app.js"><![CDATA[
+]]></script>
+</div></foreignObject>
+</svg>

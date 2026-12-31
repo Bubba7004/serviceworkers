@@ -1,0 +1,263 @@
+((() => {
+  var _0x42682c = {
+    './packages/sdk/src/symbols.ts'(_0x586103, _0x15dceb, _0x5da5d1) {
+      _0x5da5d1.r(_0x15dceb), _0x5da5d1.d(_0x15dceb, {
+        'FRAMEHANDLE': () => _0x17d301
+      });
+      const _0x17d301 = Symbol['for']('controller frame handle');
+    }, './packages/rpc/index.ts'(_0x32bbab, _0xd46237, _0x21306a) {
+      _0x21306a.r(_0xd46237), _0x21306a.d(_0xd46237, {
+        'RpcHelper': () => _0x555e4a
+      });
+      class _0x555e4a {
+        ['methods'];
+        ['id'];
+        ['sendRaw'];
+        ['counter'] = 0;
+        ['promiseCallbacks'] = new Map();
+        constructor(_0x3bb377, _0x2f1f49, _0x45df06) {
+          this['methods'] = _0x3bb377, this['id'] = _0x2f1f49, this['sendRaw'] = _0x45df06;
+        }
+        ['recieve'](_0x283e9a) {
+          if (_0x283e9a === undefined || _0x283e9a === null || typeof _0x283e9a !== 'object') return;
+          const _0x32bb00 = _0x283e9a[this['id']];
+          if (_0x32bb00 === undefined || _0x32bb00 === null || typeof _0x32bb00 !== 'object') return;
+          const _0x528984 = _0x32bb00.$type;
+          if (_0x528984 === 'response') {
+            const _0x804154 = _0x32bb00.$token, _0xe9655b = _0x32bb00.$data, _0x162050 = _0x32bb00.$error, _0x75a7ac = this['promiseCallbacks'].get(_0x804154);
+            if (!_0x75a7ac) return;
+            this['promiseCallbacks']['delete'](_0x804154), _0x162050 !== undefined ? _0x75a7ac.reject(new Error(_0x162050)): _0x75a7ac.resolve(_0xe9655b);
+          } else {
+            if (_0x528984 === 'request') {
+              const _0x1fee00 = _0x32bb00.$method, _0x1d294b = _0x32bb00.$args;
+              this['methods'][_0x1fee00](_0x1d294b).then(_0x3405f3 => {
+                this['sendRaw']({
+                  [this['id']]: {
+                    '$type': 'response', '$token': _0x32bb00.$token, '$data': _0x3405f3?.[0]
+                  }
+                }, _0x3405f3?.[1]);
+              })['catch'](_0x1736d0 => {
+                console.error(_0x1736d0), this['sendRaw']({
+                  [this['id']]: {
+                    '$type': 'response', '$token': _0x32bb00.$token, '$error': _0x1736d0?.['toString']() || 'Unknown error'
+                  }
+                }, []);
+              });
+            }
+          }
+        }
+        ['call'](_0x25992f, _0x3aa06b, _0x370e25 = []) {
+          const _0x33f697 = this['counter']++;
+          return new Promise((_0x57aa9c, _0x49b21d) => {
+            this['promiseCallbacks'].set(_0x33f697, {
+              'resolve': _0x57aa9c, 'reject': _0x49b21d
+            }), this['sendRaw']({
+              [this['id']]: {
+                '$type': 'request', '$method': _0x25992f, '$args': _0x3aa06b, '$token': _0x33f697
+              }
+            }, _0x370e25);
+          });
+        }
+      }
+    }, './packages/core/dist/net-external.mjs'(_0x4a5413, _0x1a329a, _0x3802ae) {
+      _0x3802ae.r(_0x1a329a), _0x3802ae.d(_0x1a329a, {
+        'CARRIED_HEADER_PREFIX': () => _0x1fd604, 'CookieJar': () => _0x46efc2, 'GlobalScope': () => _0xb60e8a, 'IncrementalHtmlRewriter': () => _0x1c0858, 'MAX_REFERRER_LENGTH': () => _0x1e730b, 'Plugin': () => _0x5c5776, 'RAWFRAMES': () => _0x155751, 'CONNECTIONCLIENT': () => _0xd3fa92, 'CONNECTIONCLIENTNAME': () => _0x343bf0, 'SCRIPT_SOURCE_ATTRIBUTE': () => _0x588c93, 'ConnectionClient': () => _0x2721f6, 'ConnectionFetchHandler': () => _0x2704f8, 'ConnectionHeaders': () => _0x15bacc, 'Tap': () => _0x5cb29e, 'canHaveItsURLRewritten': () => _0x436c16, 'carriedHeaderName': () => _0x12d503, 'createLocationProxy': () => _0x390442, 'cssMayHoldUrl': () => _0x59e498, 'defaultConfig': () => _0x36ef2a, 'defaultConfigDev': () => _0x240854, 'eventAttributes': () => _0x5d63b6, 'eventHandlerPrelude': () => _0x52cabe, 'flagEnabled': () => _0xe7a150, 'flagValue': () => _0x58be94, 'frozenBaseUrl': () => _0x1bca90, 'generatedFrameName': () => _0x2b4051, 'getOwnPropertyDescriptorHandler': () => _0x3196b2, 'getRewriter': () => _0x331e8f, 'getScriptBlockTypeString': () => _0x595810, 'htmlRules': () => _0x3094ce, 'isArchiveMimeType': () => _0x3eee02, 'isAudioOrVideoMimeType': () => _0x1270b6, 'isCarriedHeaderName': () => _0x567b85, 'isFetchPreload': () => _0x17a04c, 'isFontMimeType': () => _0x59f903, 'isFragmentOnly': () => _0x648243, 'isGeneratedFrameName': () => _0x2c7a79, 'isHtmlMimeType': () => _0x2fbf66, 'isImageMimeType': () => _0x57f46f, 'isInlineDisplayableMimeType': () => _0x33c90c, 'isJavascriptMimeType': () => _0x3456e8, 'isJavascriptMimeTypeEssenceMatch': () => _0x594457, 'isModuleScriptType': () => _0x1f73b7, 'isScriptType': () => _0x47d2bf, 'isScriptableMimeType': () => _0x11ff7a, 'isXmlMimeType': () => _0x11271a, 'isZipBasedMimeType': () => _0x197d70, 'isdedicated': () => _0x598d01, 'isshared': () => _0x35cfe5, 'issw': () => _0x5421cb, 'iswindow': () => _0x3f4a12, 'isworker': () => _0x3279a0, 'openWindowSteps': () => _0x3ba494, 'parseMimeType': () => _0x3204e5, 'readAddEventListenerOptions': () => _0x27a69a, 'readCookieInit': () => _0x378b64, 'readCookieStoreDeleteOptions': () => _0x58609b, 'readCookieStoreGetOptions': () => _0x5c0162, 'readEventListenerOptions': () => _0x51f4d6, 'readEventSourceInit': () => _0x5d5d82, 'readWorkerOptions': () => _0x3e5f38, 'readWorkletOptions': () => _0x3e09fc, 'rwBlob': () => _0x11015c, 'rwCss': () => _0x3912b5, 'rwHistoryUrl': () => _0x2c9a71, 'rwHtml': () => _0x261b9a, 'rwJs': () => _0x4f2074, 'rwJsInner': () => _0x42a5d7, 'rwSrcset': () => _0x222625, 'rwUrl': () => _0x30e24f, 'rwWorkers': () => _0x2cf33b, 'sameDocumentUrl': () => _0xd63c82, 'setWasm': () => _0x4d5b89, 'splitFragment': () => _0x1eb20c, 'uncarriedHeaderName': () => _0x442246, 'unrwBlob': () => _0x183754, 'unrwCss': () => _0x71f8f2, 'unrwHtml': () => _0x1c95f9, 'unrwUrl': () => _0x19cb95, 'versionInfo': () => _0x20200d
+      });
+      const _0x482fbc = globalThis.$net, {
+        CARRIED_HEADER_PREFIX: _0x1fd604, CookieJar: _0x46efc2, GlobalScope: _0xb60e8a, IncrementalHtmlRewriter: _0x1c0858, MAX_REFERRER_LENGTH: _0x1e730b, Plugin: _0x5c5776, RAWFRAMES: _0x155751, CONNECTIONCLIENT: _0xd3fa92, CONNECTIONCLIENTNAME: _0x343bf0, SCRIPT_SOURCE_ATTRIBUTE: _0x588c93, ConnectionClient: _0x2721f6, ConnectionFetchHandler: _0x2704f8, ConnectionHeaders: _0x15bacc, Tap: _0x5cb29e, canHaveItsURLRewritten: _0x436c16, carriedHeaderName: _0x12d503, createLocationProxy: _0x390442, cssMayHoldUrl: _0x59e498, defaultConfig: _0x36ef2a, defaultConfigDev: _0x240854, eventAttributes: _0x5d63b6, eventHandlerPrelude: _0x52cabe, flagEnabled: _0xe7a150, flagValue: _0x58be94, frozenBaseUrl: _0x1bca90, generatedFrameName: _0x2b4051, getOwnPropertyDescriptorHandler: _0x3196b2, getRewriter: _0x331e8f, getScriptBlockTypeString: _0x595810, htmlRules: _0x3094ce, isArchiveMimeType: _0x3eee02, isAudioOrVideoMimeType: _0x1270b6, isCarriedHeaderName: _0x567b85, isFetchPreload: _0x17a04c, isFontMimeType: _0x59f903, isFragmentOnly: _0x648243, isGeneratedFrameName: _0x2c7a79, isHtmlMimeType: _0x2fbf66, isImageMimeType: _0x57f46f, isInlineDisplayableMimeType: _0x33c90c, isJavascriptMimeType: _0x3456e8, isJavascriptMimeTypeEssenceMatch: _0x594457, isModuleScriptType: _0x1f73b7, isScriptType: _0x47d2bf, isScriptableMimeType: _0x11ff7a, isXmlMimeType: _0x11271a, isZipBasedMimeType: _0x197d70, isdedicated: _0x598d01, isshared: _0x35cfe5, issw: _0x5421cb, iswindow: _0x3f4a12, isworker: _0x3279a0, openWindowSteps: _0x3ba494, parseMimeType: _0x3204e5, readAddEventListenerOptions: _0x27a69a, readCookieInit: _0x378b64, readCookieStoreDeleteOptions: _0x58609b, readCookieStoreGetOptions: _0x5c0162, readEventListenerOptions: _0x51f4d6, readEventSourceInit: _0x5d5d82, readWorkerOptions: _0x3e5f38, readWorkletOptions: _0x3e09fc, rwBlob: _0x11015c, rwCss: _0x3912b5, rwHistoryUrl: _0x2c9a71, rwHtml: _0x261b9a, rwJs: _0x4f2074, rwJsInner: _0x42a5d7, rwSrcset: _0x222625, rwUrl: _0x30e24f, rwWorkers: _0x2cf33b, sameDocumentUrl: _0xd63c82, setWasm: _0x4d5b89, splitFragment: _0x1eb20c, uncarriedHeaderName: _0x442246, unrwBlob: _0x183754, unrwCss: _0x71f8f2, unrwHtml: _0x1c95f9, unrwUrl: _0x19cb95, versionInfo: _0x20200d
+      }
+      = _0x482fbc;
+    }
+  }, _0x50c18b = {};
+  function _0x44db38(_0x2103cd) {
+    var _0x508527 = _0x50c18b[_0x2103cd];
+    if (_0x508527 !== undefined) return _0x508527.exports;
+    var _0x198e67 = _0x50c18b[_0x2103cd] = {
+      'exports': {}
+    };
+    return _0x42682c[_0x2103cd](_0x198e67, _0x198e67.exports, _0x44db38), _0x198e67.exports;
+  }
+  ((() => {
+    _0x44db38.d = (_0x22d56e, _0x5db9e2) => {
+      for (var _0xd99cef in _0x5db9e2) {
+        _0x44db38.o(_0x5db9e2, _0xd99cef) && !_0x44db38.o(_0x22d56e, _0xd99cef) && Object.defineProperty(_0x22d56e, _0xd99cef, {
+          'enumerable': true, 'get': _0x5db9e2[_0xd99cef]
+        });
+      }
+    };
+  })()), ((() => {
+    _0x44db38.o = (_0x9b23ae, _0x3a83ab) => Object.prototype.hasOwnProperty.call(_0x9b23ae, _0x3a83ab);
+  })()), ((() => {
+    _0x44db38.r = _0x262e3c => {
+      typeof Symbol !== 'undefined' && Symbol.toStringTag && Object.defineProperty(_0x262e3c, Symbol.toStringTag, {
+        'value': 'Module'
+      }), Object.defineProperty(_0x262e3c, '__esModule', {
+        'value': true
+      });
+    };
+  })());
+  var _0x533e4b = {};
+  ((() => {
+    _0x44db38.r(_0x533e4b), _0x44db38.d(_0x533e4b, {
+      'load': () => _0x33aeba
+    });
+    var _0x322429 = _0x44db38('./packages/rpc/index.ts'), _0x2b2b08 = _0x44db38('./packages/sdk/src/symbols.ts'), _0x28fd9a = _0x44db38('./packages/core/dist/net-external.mjs');
+    const _0x1e3219 = MessagePort.prototype.postMessage, _0x314049 = (_0x2e5d8b, _0x58d2ff, _0x33bdc9) => {
+      _0x1e3219.call(_0x2e5d8b, _0x58d2ff, _0x33bdc9);
+    };
+    class _0x45b87c {
+      ['port'];
+      ['readyResolve'];
+      ['readyPromise'] = new Promise(resolve => {
+        this['readyResolve'] = resolve;
+      });
+      ['ready'] = false;
+      async['init']() {
+        await this['readyPromise'], this['ready'] = true;
+      }
+      ['rpc'];
+      constructor(_0x351fe0) {
+        this['port'] = _0x351fe0, this['rpc'] = new _0x322429.RpcHelper({
+          'ready': async() => {
+            this['readyResolve']();
+          }
+        }, 'transport', (_0x182725, _0x591cb5) => {
+          _0x314049(_0x351fe0, _0x182725, _0x591cb5);
+        }), _0x351fe0.onmessageerror = _0x3e4ef5 => {
+          console.error('onmessageerror (this should never happen!)', _0x3e4ef5);
+        }, _0x351fe0.onmessage = _0x249582 => {
+          this['rpc'].recieve(_0x249582.data);
+        }, _0x351fe0.start();
+      }
+      ['connect'](_0x5e5478, _0x57f1f6, _0x469f1a, _0x5c576f, _0x89abe3, _0x138548, _0x274702) {
+        const _0xb9b87b = new MessageChannel(), _0x383664 = _0xb9b87b.port1;
+        return console.warn('connecting'), this['rpc'].call('connect', {
+          'url': _0x5e5478.href, 'protocols': _0x57f1f6, 'requestHeaders': _0x469f1a, 'port': _0xb9b87b.port2
+        }, [_0xb9b87b.port2]).then(_0x5c486c => {
+          console.log(_0x5c486c), _0x5c486c.result === 'success' ? _0x5c576f(_0x5c486c.protocol, _0x5c486c.extensions): _0x274702(_0x5c486c.error);
+        }), _0x383664.onmessage = _0x28d9ff => {
+          const _0x11806c = _0x28d9ff.data;
+          if (_0x11806c.type === 'data') _0x89abe3(_0x11806c.data);
+          else _0x11806c.type === 'close' && _0x138548(_0x11806c.code, _0x11806c.reason);
+        }, _0x383664.onmessageerror = _0x22e1eb => {
+          console.error('onmessageerror (this should never happen!)', _0x22e1eb), _0x274702('Message error in transport port');
+        }, [_0x5c7e3e => {
+          _0x314049(_0x383664, {
+            'type': 'data', 'data': _0x5c7e3e
+          }, _0x5c7e3e instanceof ArrayBuffer ? [_0x5c7e3e]: []);
+        }, _0x112487 => {
+          _0x314049(_0x383664, {
+            'type': 'close', 'code': _0x112487
+          });
+        }];
+      }
+      async['request'](_0x370097, _0x4863a9, _0x4811d3, _0x2695e1, _0x3f6f32) {
+        return await this['rpc'].call('request', {
+          'remote': _0x370097.href, 'method': _0x4863a9, 'body': _0x4811d3, 'headers': _0x2695e1
+        });
+      }
+      async['sendSetCookie'](_0xc5d361, _0x1326e1 = {}) {
+        await this['rpc'].call('sendSetCookie', {
+          'cookies': _0xc5d361.map(({
+            url: _0x44cee3, cookie: _0x32bfaf
+          }) => ({
+            'url': _0x44cee3.href, 'cookie': _0x32bfaf
+          })), 'options': _0x1326e1
+        });
+      }
+    }
+    const _0x39f908 = navigator.serviceWorker?.['controller'];
+    function _0x33aeba(_0x1c2e78) {
+      if (_0x28fd9a.CONNECTIONCLIENT in globalThis) {
+        globalThis[_0x28fd9a.CONNECTIONCLIENT].syncDocumentInit({
+          'initHeaders': _0x1c2e78.initHeaders, 'referrer': _0x1c2e78.referrer, 'cookies': _0x1c2e78.cookies
+        });
+        return;
+      }
+      if (!('WASM' in self)) throw new Error('WASM not found in global scope!');
+      const _0x603ea1 = Uint8Array.from(atob(self.WASM), _0x497f00 => _0x497f00.charCodeAt(0));
+      delete self.WASM, (0, _0x28fd9a.setWasm)(_0x603ea1), new _0x71441f(globalThis, _0x1c2e78);
+    }
+    class _0x71441f {
+      ['global'];
+      ['init'];
+      ['client'];
+      ['cookieJar'];
+      ['transport'];
+      ['handleServiceWorkerCookieMessage'];
+      constructor(_0x390e88, _0xd3ca49) {
+        this['global'] = _0x390e88, this['init'] = _0xd3ca49;
+        const _0x36f307 = new MessageChannel();
+        this['transport'] = new _0x45b87c(_0x36f307.port1), _0x39f908?.['postMessage']({
+          '$sw$initRemoteTransport': {
+            'port': _0x36f307.port2, 'prefix': this['init'].prefix.href
+          }
+        }, [_0x36f307.port2]), this['cookieJar'] = new _0x28fd9a.CookieJar(), this['cookieJar'].load(this['init'].cookies), this['handleServiceWorkerCookieMessage'] = _0x185954 => {
+          if (!_0x185954.data?.['$controller$setCookie'] || typeof _0x185954.data.$controller$setCookie !== 'object') return;
+          const _0x1d77bd = _0x185954.data.$controller$setCookie;
+          _0x1d77bd.options?.['clear'] && this['cookieJar'].clear();
+          if (Array.isArray(_0x1d77bd.cookies)) for (const _0x2d07ed of _0x1d77bd.cookies) {
+            if (typeof _0x2d07ed?.['url'] !== 'string' || typeof _0x2d07ed.cookie !== 'string') continue;
+            try {
+              this['cookieJar'].setCookies(_0x2d07ed.cookie, new URL(_0x2d07ed.url));
+            } catch {
+              console.error('Failed to set cookie', _0x2d07ed);
+            }
+          }
+          if (typeof _0x1d77bd.id === 'string') {
+            const _0x4a0ac0 = navigator.serviceWorker?.['controller'] ?? _0x39f908;
+            _0x4a0ac0?.['postMessage']({
+              '$sw$setCookieDone': {
+                'id': _0x1d77bd.id
+              }
+            });
+          }
+        }, navigator.serviceWorker?.['addEventListener']('message', this['handleServiceWorkerCookieMessage']), this['injectCORE']();
+      }
+      ['injectCORE']() {
+        const _0x226b8d = this['global'].frameElement;
+        let _0x46b6f1 = _0x226b8d?.[_0x2b2b08.FRAMEHANDLE], _0x584f61 = true;
+        if (!_0x46b6f1) {
+          _0x584f61 = false;
+          let _0x56f69b = this['global'].window;
+          while (_0x56f69b.parent !== _0x56f69b) {
+            const _0x559739 = _0x56f69b[_0x28fd9a.CONNECTIONCLIENT];
+            if (!_0x559739) {
+              _0x56f69b = _0x56f69b.parent.window;
+              continue;
+            }
+            const _0x41f7b7 = new _0x559739['native'].window(_0x56f69b).frameElement;
+            if (_0x41f7b7 && _0x41f7b7[_0x2b2b08.FRAMEHANDLE]) {
+              _0x46b6f1 = _0x41f7b7[_0x2b2b08.FRAMEHANDLE];
+              break;
+            }
+            _0x56f69b = _0x56f69b.parent.window;
+          }
+        }
+        const _0x1a0995 = {
+          'config': this['init'].sjconfig, 'prefix': this['init'].prefix, 'cookieJar': this['cookieJar'], 'interface': {
+            'getInjectScripts': this['init'].yieldGetInjectScripts(this['init'].config, this['init'].sjconfig, this['init'].prefix, this['cookieJar'], this['init'].codecEncode, this['init'].codecDecode), 'codecEncode': this['init'].codecEncode, 'codecDecode': this['init'].codecDecode
+          }
+        };
+        this['client'] = new _0x28fd9a.ConnectionClient(this['global'], {
+          'context': _0x1a0995, 'transport': this['transport'], 'sendSetCookie': async(_0x177c0c, _0x57c05b) => {
+            await this['transport'].sendSetCookie(_0x177c0c, _0x57c05b);
+          }, 'shouldBlockMessageEvent': () => {
+            return false;
+          }, 'hookSubcontext': _0x1e5f12 => {
+            const _0x37554e = new _0x71441f(_0x1e5f12, {
+              ...this['init'], 'cookies': this['cookieJar'].dump(), 'referrer': undefined
+            });
+            return _0x37554e.client;
+          }, 'initHeaders': this['init'].initHeaders, 'referrer': this['init'].referrer
+        });
+        const _0x4b6903 = {
+          'window': this['global'].window, 'client': this['client'], 'isTopLevel': _0x584f61
+        };
+        if (_0x46b6f1) _0x28fd9a.Tap.dispatch(_0x46b6f1.hooks.init.pre, _0x4b6903, {});
+        this['client'].hook();
+        if (_0x46b6f1) _0x28fd9a.Tap.dispatch(_0x46b6f1.hooks.init.post, _0x4b6903, {});
+      }
+    }
+  })()), self.$netCtl = _0x533e4b;
+})());

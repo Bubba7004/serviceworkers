@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games - Stormfall</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #04060b !important;
+      color: #e8ebf5;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(1100px 650px at 50% -8%, #0c172f 0%, transparent 62%),
+                  linear-gradient(180deg, #04060b, #020309 70%) !important;
+      color: #e8ebf5;
+    }
+    .sf-mist {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sf-mist::before,
+    .sf-mist::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      animation: sf-drift 22s ease-in-out infinite alternate;
+    }
+    .sf-mist::before {
+      width: 58vw; height: 58vw; max-width: 780px; max-height: 780px;
+      top: -18%; left: -12%;
+      background: radial-gradient(circle, rgba(74, 134, 232, .15), transparent 70%);
+    }
+    .sf-mist::after {
+      width: 52vw; height: 52vw; max-width: 700px; max-height: 700px;
+      bottom: -20%; right: -10%;
+      background: radial-gradient(circle, rgba(99, 99, 255, .11), transparent 70%);
+      animation-duration: 28s;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes sf-drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+    }
+    html.sf-battery-saver .sf-mist {
+      display: none !important;
+    }
+    ::selection { background: rgba(74, 134, 232, .35); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="sf-mist" aria-hidden="true"></div>
+  <iframe
+    src="https://script.google.com/a/macros/stu.shepherdisd.net/s/AKfycbwR8HBgQTvbiQn81VY4zikhs60NKmkA01wi0vPSrB4CkhnY6StjF6JJN187FsseVYlR/exec"
+    title="Games"
+    allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write; microphone"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+</body>
+</html>
